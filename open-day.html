@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elshaddai Academy — Open Day</title>
+  <style>
+    :root {
+      --green-dark: #133b27;
+      --green-main: #1b5135;
+      --green-soft: #eef5f0;
+      --gold: #d4a017;
+      --gold-light: #f9efd2;
+      --cream: #fcfaf4;
+      --text-dark: #1d241f;
+      --text-muted: #4a554e;
+      --white: #ffffff;
+      --border: #d7e2da;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--text-dark);
+      background-color: var(--cream);
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 1. Header */
+    header {
+      background-color: var(--green-dark);
+      color: var(--white);
+      text-align: center;
+      padding: 44px 20px 38px;
+      border-bottom: 6px solid var(--gold);
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 6vw, 2.9rem);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--white);
+    }
+
+    .school-levels {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--gold-light);
+    }
+
+    .school-location {
+      margin: 0;
+      font-size: 1.05rem;
+      color: #dce8e0;
+    }
+
+    main {
+      padding: 32px 0 40px;
+    }
+
+    section {
+      margin-bottom: 36px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.55rem;
+      line-height: 1.25;
+      color: var(--green-dark);
+    }
+
+    /* 2. Welcome */
+    .welcome-box {
+      background-color: var(--white);
+      border-left: 5px solid var(--gold);
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(19, 59, 39, 0.06);
+    }
+
+    .welcome-box p {
+      margin: 0;
+      font-size: 1.12rem;
+    }
+
+    /* 3. Three school cards */
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .cards {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--green-main);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(19, 59, 39, 0.05);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      color: var(--green-dark);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    /* 4. What happens on open day */
+    .activities {
+      background-color: var(--green-soft);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .activity-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .activity-list li {
+      background-color: var(--white);
+      border-radius: 8px;
+      padding: 16px 18px;
+      border-left: 4px solid var(--gold);
+    }
+
+    .activity-list strong {
+      display: block;
+      font-size: 1.08rem;
+      color: var(--green-dark);
+      margin-bottom: 2px;
+    }
+
+    .activity-list span {
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    /* 5. Form */
+    .form-section {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(19, 59, 39, 0.06);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--green-dark);
+    }
+
+    input[type="text"],
+    input[type="tel"] {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 1.05rem;
+      font-family: inherit;
+      color: var(--text-dark);
+      background-color: var(--cream);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+    }
+
+    input[type="text"]:focus,
+    input[type="tel"]:focus {
+      outline: none;
+      border-color: var(--green-main);
+      background-color: var(--white);
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 16px 24px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--green-dark);
+      background-color: var(--gold);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button[type="submit"]:hover,
+    button[type="submit"]:focus-visible {
+      background-color: #c29012;
+      outline: 3px solid var(--green-dark);
+      outline-offset: 2px;
+    }
+
+    .thank-you {
+      margin-top: 18px;
+      padding: 16px 18px;
+      background-color: var(--green-soft);
+      border: 2px solid var(--green-main);
+      border-radius: 8px;
+      color: var(--green-dark);
+      font-weight: 600;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Student photos */
+    .photos {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .photos {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .photos figure {
+      margin: 0;
+    }
+
+    .photos img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .photos figcaption {
+      margin-top: 10px;
+      font-size: 1rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* 6. Footer */
+    footer {
+      background-color: var(--green-dark);
+      color: var(--white);
+      text-align: center;
+      padding: 26px 20px;
+      font-size: 1rem;
+    }
+
+    footer p {
+      margin: 0 auto;
+      max-width: 720px;
+      color: #e6efe9;
+    }
+
+    .placeholders {
+      margin-top: 10px;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .footer-link {
+      margin-top: 14px;
+    }
+
+    .footer-link a {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Elshaddai Academy</h1>
+      <p class="school-levels">Nursery, Primary and Secondary</p>
+      <p class="school-location">Likke Iheaka, Nigeria</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="welcome-box" aria-label="Welcome">
+      <p>
+        We are glad to welcome parents and families to our open day. Come and see the school,
+        meet the teachers, and ask any questions you have about your child's learning.
+      </p>
+    </section>
+
+    <section class="photos" aria-label="Our pupils">
+      <figure>
+        <img src="images/student-classroom-1.jpg" alt="Pupils in blue uniforms learning together in a classroom">
+        <figcaption>Our pupils in blue, learning together in class.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/student-classroom-2.jpg" alt="Smiling pupils in blue uniforms at their desks in a classroom">
+        <figcaption>Happy pupils at their desks, ready to learn.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-label="School sections">
+      <div class="cards">
+        <article class="card">
+          <h3>Nursery</h3>
+          <p>For young children taking their first happy steps in learning and play.</p>
+        </article>
+        <article class="card">
+          <h3>Primary</h3>
+          <p>For growing children building strong skills in reading, writing, and numbers.</p>
+        </article>
+        <article class="card">
+          <h3>Secondary</h3>
+          <p>For older students getting ready for their exams and their next steps in life.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="activities" aria-labelledby="open-day-heading">
+      <h2 id="open-day-heading">What happens on open day</h2>
+      <ul class="activity-list">
+        <li>
+          <strong>Look around the school</strong>
+          <span>Walk through the classrooms and see where your child will spend their day.</span>
+        </li>
+        <li>
+          <strong>Meet the teachers</strong>
+          <span>Say hello and get to know the people who will teach and care for your child.</span>
+        </li>
+        <li>
+          <strong>Ask questions</strong>
+          <span>Talk with us about anything you want to know before making a choice for your family.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading">Come and visit us</h2>
+      <form id="open-day-form">
+        <div class="form-group">
+          <label for="parent-name">Parent's name</label>
+          <input type="text" id="parent-name" name="parentName" autocomplete="name" required>
+        </div>
+        <div class="form-group">
+          <label for="phone-number">Phone number</label>
+          <input type="tel" id="phone-number" name="phoneNumber" autocomplete="tel" required>
+        </div>
+        <button type="submit">Save my place</button>
+      </form>
+      <div id="thank-you-message" class="thank-you hidden" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        Open day: Thursday, 10am, in the fifth week after school resumes. Call us on 08068686217. School fees will be added soon.
+      </p>
+      <p class="placeholders">
+        Thursday 10am, fifth week after school resumes &middot; Phone: 08068686217 &middot; School fees to be added
+      </p>
+      <p class="footer-link">
+        Want to join the school? <a href="admissions.html">See how to apply.</a>
+      </p>
+      <p class="footer-link">
+        <a href="index.html">Back to the school homepage.</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById("open-day-form");
+      const nameInput = document.getElementById("parent-name");
+      const phoneInput = document.getElementById("phone-number");
+      const messageBox = document.getElementById("thank-you-message");
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const name = nameInput.value.trim();
+        const phone = phoneInput.value.trim();
+        messageBox.textContent = "Saving your place, please wait...";
+        messageBox.classList.remove("hidden");
+
+        fetch("https://formsubmit.co/ajax/fcee24@gmail.com", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            parentName: name,
+            phoneNumber: phone,
+            _subject: "Elshaddai Academy — New open-day place saved",
+            _template: "table"
+          })
+        })
+          .then(function (response) {
+            if (!response.ok) { throw new Error("Could not save"); }
+            messageBox.textContent = name
+              ? "Thank you, " + name + "! Your place is saved. We look forward to welcoming you to Elshaddai Academy on open day."
+              : "Thank you! Your place is saved. We look forward to welcoming you to Elshaddai Academy on open day.";
+            form.reset();
+          })
+          .catch(function () {
+            messageBox.textContent = "Sorry, we could not save your place just now. Please call us on 08068686217 and we will save it for you.";
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
