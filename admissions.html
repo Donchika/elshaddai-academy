@@ -400,14 +400,13 @@
         messageBox.textContent = "Saving your place, please wait...";
         messageBox.classList.remove("hidden");
 
-        fetch("https://formsubmit.co/ajax/fcee24@gmail.com", {
+        fetch("https://formspree.io/f/mrpkpgpl", {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify({
             parentName: name,
             phoneNumber: phone,
             _subject: "Elshaddai Academy — New open-day place saved",
-            _template: "table"
           })
         })
           .then(function (response) {
