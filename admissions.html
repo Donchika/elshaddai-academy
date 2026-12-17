@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Elshaddai Academy — Admissions</title>
+  <title>Elshaddai Schools — Admissions</title>
   <style>
     :root {
       --green-dark: #133b27;
@@ -297,7 +297,7 @@
 <body>
   <header>
     <div class="container">
-      <h1>Elshaddai Academy</h1>
+      <h1>Elshaddai Schools</h1>
       <p class="school-levels">Nursery, Primary and Secondary</p>
       <p class="school-location">Likke Iheaka, Nigeria</p>
     </div>
@@ -306,7 +306,7 @@
   <main class="container">
     <section class="welcome-box" aria-label="Welcome">
       <p>
-        We are happy to welcome parents who want their child to join Elshaddai Academy. Whether your child
+        We are happy to welcome parents who want their child to join Elshaddai Schools. Whether your child
         is starting in nursery, primary, or secondary, we would love to meet your family and help you get started.
       </p>
     </section>
@@ -406,14 +406,14 @@
           body: JSON.stringify({
             parentName: name,
             phoneNumber: phone,
-            _subject: "Elshaddai Academy — New open-day place saved",
+            _subject: "Elshaddai Schools — New open-day place saved",
           })
         })
           .then(function (response) {
             if (!response.ok) { throw new Error("Could not save"); }
             messageBox.textContent = name
-              ? "Thank you, " + name + "! Your place is saved. We look forward to welcoming you to Elshaddai Academy on open day."
-              : "Thank you! Your place is saved. We look forward to welcoming you to Elshaddai Academy on open day.";
+              ? "Thank you, " + name + "! Your place is saved. We look forward to welcoming you to Elshaddai Schools on open day."
+              : "Thank you! Your place is saved. We look forward to welcoming you to Elshaddai Schools on open day.";
             form.reset();
           })
           .catch(function () {
