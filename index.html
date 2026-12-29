@@ -157,6 +157,8 @@
       .hero-photo img{transition:opacity .9s ease,transform 6s ease;opacity:1}
       .hero-photo img.hero-fading{opacity:0}
       .hero-photo img.hero-zoom{transform:scale(1.06)}
+      .hero-photo img.full-photo{object-fit:contain;background:#0f2413;aspect-ratio:3/4}
+      .hero-photo img.full-photo.hero-zoom{transform:none}
       .hero-controls{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
       .hero-arrow{width:44px;height:44px;border-radius:999px;border:1px solid #9db894;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer}
       .hero-arrow:hover{background:rgba(255,255,255,.24)}
@@ -235,6 +237,7 @@
         border-radius: var(--radius); overflow: hidden; min-height: 48px;
       }
       .gallery-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+      .gallery-grid img.full-photo { object-fit: contain; background: #e8eee3; aspect-ratio: auto; height: auto; }
       .gallery-grid figcaption { font-size: 14.5px; color: var(--muted); padding-top: 8px; text-align: left; }
       .gallery-note { margin-top: 20px; font-size: 15px; color: var(--muted); }
 
@@ -312,7 +315,7 @@
         border: none; padding: 0; background: transparent; max-width: min(92vw, 900px); width: 100%;
       }
       dialog.lightbox::backdrop { background: rgba(8, 14, 8, .82); }
-      dialog.lightbox img { width: 100%; border-radius: 12px; }
+      dialog.lightbox img { display: block; width: auto; max-width: 100%; max-height: 82vh; margin: 0 auto; object-fit: contain; border-radius: 12px; }
       dialog.lightbox .lb-cap { color: #eef4ea; font-size: 15px; padding: 12px 4px 0; }
       .lb-close {
         position: absolute; top: 10px; right: 10px; min-width: 48px; min-height: 48px;
@@ -603,7 +606,7 @@
             </figure>
             <figure>
               <button type="button" class="lb-open" data-full="images/jss1-craft-gift-director.jpg" data-cap="A JSS 1 student gifts the Director his handmade craft.">
-                <img src="images/jss1-craft-gift-director.jpg" alt="A JSS 1 student presenting his handmade craft house to the Director" loading="lazy" />
+                <img class="full-photo" src="images/jss1-craft-gift-director.jpg" alt="A JSS 1 student presenting his handmade craft house to the Director" loading="lazy" />
               </button>
               <figcaption>JSS 1 craft gift to the Director</figcaption>
             </figure>
@@ -615,7 +618,7 @@
             </figure>
             <figure>
               <button type="button" class="lb-open" data-full="images/catch-them-young-craft.jpg" data-cap="Catch them young in craft — a pupil with his handmade house.">
-                <img src="images/catch-them-young-craft.jpg" alt="A student holding his handmade craft house" loading="lazy" />
+                <img class="full-photo" src="images/catch-them-young-craft.jpg" alt="A student holding his handmade craft house" loading="lazy" />
               </button>
               <figcaption>Catch them young in craft</figcaption>
             </figure>
@@ -831,12 +834,12 @@ function askSend(){var i=document.getElementById('askInput');if(!i.value.trim())
   var openers=[].slice.call(document.querySelectorAll('.lb-open'));
   var img=document.getElementById('heroImg'),cap=document.getElementById('heroCaption'),dots=document.getElementById('heroDots'),box=document.getElementById('heroPhoto');
   if(!img||!openers.length)return;
-  var slides=openers.map(function(b){var i=b.querySelector('img');return{src:b.getAttribute('data-full'),alt:i?i.alt:'',cap:b.getAttribute('data-cap')||''}});
+  var slides=openers.map(function(b){var i=b.querySelector('img');return{src:b.getAttribute('data-full'),alt:i?i.alt:'',cap:b.getAttribute('data-cap')||'',full:!!(i&&i.classList.contains('full-photo'))}});
   var idx=0,timer=null,paused=false;
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   slides.forEach(function(_,n){var d=document.createElement('button');d.type='button';d.className='hero-dot'+(n===0?' active':'');d.setAttribute('aria-label','Picture '+(n+1)+' of '+slides.length);d.addEventListener('click',function(){show(n);restart()});dots.appendChild(d)});
   function show(n){idx=(n+slides.length)%slides.length;img.classList.add('hero-fading');
-    setTimeout(function(){img.src=slides[idx].src;img.alt=slides[idx].alt;cap.textContent=slides[idx].cap;
+    setTimeout(function(){img.src=slides[idx].src;img.alt=slides[idx].alt;cap.textContent=slides[idx].cap;img.classList.toggle('full-photo',slides[idx].full);
       img.onload=function(){img.classList.remove('hero-fading');img.classList.remove('hero-zoom');void img.offsetWidth;img.classList.add('hero-zoom')};
       if(img.complete)img.onload();
       [].forEach.call(dots.children,function(d,i){d.classList.toggle('active',i===idx)});
