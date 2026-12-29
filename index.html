@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Elshaddai Schools is a nursery, primary and secondary school in Likke Iheaka. Nursery, Primary 1 to 6, JSS 1 to 3 and SS 1 to 3. Admissions are open now." />
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/png" href="images/elshaddai-logo.png" />
     <title>Elshaddai Schools — Likke Iheaka</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -73,12 +73,9 @@
       }
       .brand { text-decoration: none; color: var(--ink); display: flex; align-items: center; gap: 12px; min-height: 44px; }
       .brand-mark {
-        width: 44px; height: 44px; flex: none; border-radius: 10px;
-        background: var(--green-deep); color: #f3d98b;
-        display: grid; place-items: center;
-        font-family: "Source Serif 4", Georgia, serif; font-weight: 700; font-size: 22px;
+        width: auto; height: 56px; flex: none;
       }
-      @media (prefers-color-scheme: dark) { .brand-mark { background: #265732; } }
+      @media (max-width: 520px) { .brand-mark { height: 48px; } }
       .brand-name { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; font-size: 20px; line-height: 1.15; }
       .brand-sub { font-size: 13px; color: var(--muted); line-height: 1.3; }
       nav.main-nav { display: flex; gap: 4px; align-items: center; }
@@ -314,7 +311,7 @@
       <div class="wrap">
         <div class="bar">
           <a class="brand" href="#home" aria-label="Elshaddai Schools — home">
-            <span class="brand-mark" aria-hidden="true">E</span>
+            <img class="brand-mark" src="images/elshaddai-logo.png" alt="El-Shaddai Schools Likke Iheaka logo" width="320" height="267" />
             <span>
               <span class="brand-name">Elshaddai Schools</span><br />
               <span class="brand-sub">Likke Iheaka</span>
