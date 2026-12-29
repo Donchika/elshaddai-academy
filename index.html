@@ -281,6 +281,22 @@
       .notice{margin-top:16px;background:var(--gold-soft);border-radius:10px;padding:14px 16px;color:var(--ink)}
       .notice:empty{display:none}
 
+      /* History */
+      .history-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 32px 0; }
+      @media (max-width: 860px) { .history-grid { grid-template-columns: 1fr; } }
+      .history-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+      .history-card .year { display: inline-block; background: var(--gold-soft); color: var(--ink); font-weight: 700; font-size: 14px; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
+      .history-card h3 { font-size: 22px; margin-bottom: 10px; }
+      .history-card p, .history-card li { color: var(--ink-soft); font-size: 16px; }
+      .history-card ul { margin: 0; padding-left: 20px; }
+      .history-details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 28px; margin-top: 24px; }
+      .history-details summary { cursor: pointer; font-family: "Source Serif 4", Georgia, serif; font-size: 22px; font-weight: 700; padding: 18px 0; min-height: 44px; }
+      .history-details h3 { font-size: 23px; margin: 28px 0 12px; }
+      .history-details p { color: var(--ink-soft); margin-bottom: 16px; }
+      .org-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+      .org-list li { background: var(--bg-soft); border-radius: 10px; padding: 12px 16px; color: var(--ink-soft); }
+      .org-list strong { color: var(--ink); }
+
       /* Footer */
       footer { background: var(--green-deep); color: #cfe0c8; padding: 44px 0 36px; }
       footer .foot-grid { display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; }
@@ -320,6 +336,7 @@
           <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">&#9776;</button>
           <nav class="main-nav" id="mainNav" aria-label="Main">
             <a href="#about">About</a>
+            <a href="#history">History</a>
             <a href="#classes">Classes</a>
             <a href="#news">News</a>
             <a href="#gallery">Gallery</a>
@@ -408,6 +425,86 @@
         </div>
       </section>
 
+
+      <!-- History -->
+      <section id="history" class="alt">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>History of El-Shaddai Schools</h2>
+            <p>El-Shaddai Schools, Likke Iheaka is a group of schools made up of <strong>El-Shaddai Academy</strong>, which runs the secondary school programme, and <strong>El-Shaddai Nursery and Primary School</strong>. Our story began in 1998 as a centre created to raise the educational hopes of less privileged out-of-school boys and girls.</p>
+          </div>
+
+          <div class="history-grid" aria-label="Key moments in our history">
+            <article class="history-card">
+              <span class="year">1998</span>
+              <h3>Hope Raising College begins</h3>
+              <p>On 15 June 1998, Multi-Educational Services Trust (MEST) visited Likke Iheaka to explore a Non-Formal Education centre. After a feasibility study, 150 pioneer learners registered. The centre was later named <strong>Hope Raising College</strong> and, with support from MEST and UNICEF, grew to 225 learners before the end of its first term in December 1998.</p>
+            </article>
+            <article class="history-card">
+              <span class="year">2004&ndash;2014</span>
+              <h3>From evening centre to formal Academy</h3>
+              <p>Many learners found it difficult to move into formal schools after junior secondary education, while parents and community leaders pressed for a morning school. The idea of upgrading the centre began in 2004. A larger site was acquired in 2008, the Enugu State Ministry of Education inspected the site in 2009, development began in 2012, and an application for approval inspection for the upper basic programme was submitted on 24 July 2014. This gave birth to the present <strong>El-Shaddai Academy</strong>.</p>
+            </article>
+            <article class="history-card">
+              <span class="year">2018&ndash;2020</span>
+              <h3>Nursery and Primary School added</h3>
+              <p>In 2018, Mrs. Benedette Ijeoma Nnamani conceived the vision for a standard nursery and primary school to serve as a feeder school to the Academy. Land close to the Academy was acquired and developed. El-Shaddai Academy and El-Shaddai Nursery and Primary School were incorporated together as <strong>El-Shaddai Schools, Likke Iheaka</strong> on 30 October 2020.</p>
+            </article>
+          </div>
+
+          <details class="history-details">
+            <summary>Read the full history</summary>
+
+            <h3>History of El-Shaddai Academy</h3>
+            <p>The Academy started as a Non-Formal Education (NFE) facility established to meet the peculiar needs of less privileged out-of-school boys and girls in our society. Precisely on 15 June 1998, the programme officer of Multi-Educational Services Trust (MEST), a non-governmental organisation with its head office at Nsukka, visited Likke Iheaka in Igboeze South Local Government Area to ascertain the need and possibility of founding a Non-Formal Education Centre in the community.</p>
+            <p>During the visit, he contacted the director, Mr. T. S. Nnamani, and briefed him on MEST and its activities, which included assisting communities to establish non-formal education centres to complement and supplement government efforts in meeting the educational needs of school dropouts and mass illiterates.</p>
+            <p>After carefully appraising MEST&rsquo;s aims, objectives, programmes and methodology and confirming them to be genuine, Mr. Nnamani accepted to partner with the organisation with the aim of reducing the level of illiteracy in society. He then carried out a more detailed feasibility study on the need and possibility of establishing a viable NFE centre at Iheaka, to be assisted by MEST and UNICEF. The two-week survey covered Iheaka and the surrounding catchment communities of Imilike, Ihekpu Obollo, Ovoko, Obollo Afor, Orba, Umachi and Igugu.</p>
+            <p>The study revealed a high rate of school dropouts in these areas, mainly as a result of poverty, ignorance, get-rich-quick syndrome, and the death of parents or guardians. It also found that many of these young people were willing to return to school and continue their education if given financial, moral and material assistance.</p>
+            <p>The report was presented to the board of trustees of MEST on 3 July 1998. After critical analysis, the executive director of MEST approved the advertisement for registration of prospective pioneer learners. Mr. Nnamani consulted Mr. Eze Remigius, an experienced retired school principal and distinguished educationist, to assist in the one-week registration exercise, which commenced on 5 July 1998. A total of 150 prospective learners were registered.</p>
+            <p>Orientation for the 150 pioneer registrants was held at Iheaka Girls Secondary School on 10 July 1998, attended by the MEST programme officer, Mr. Christian Ogbu. Mr. Nnamani was appointed centre coordinator, while Mr. Eze Remigius was co-opted as consulting principal. Good-spirited educationists were then recruited and volunteered to teach at the centre almost on a charity basis, recognising that most learners were less privileged out-of-school youths who needed encouragement to return to school.</p>
+            <p>On 18 July 1998, a team of UNICEF officials led by P. I. Bialonwu, the UNICEF Zone A Desk Officer/Coordinator, visited the centre to verify and assess its viability in terms of population, accommodation, teaching staff, instructional techniques, and the adequacy of teaching and learning materials. The result was positive, and UNICEF joined MEST in assisting the centre.</p>
+            <p>The name <strong>&ldquo;Hope Raising College&rdquo;</strong> was later given to the centre, meaning <em>&ldquo;the centre that raises the educational hopes of the less privileged out-of-school boys and girls in our society.&rdquo;</em> Its primary aim was to provide three years of basic education for out-of-school boys and girls, who would later mainstream into formal morning secondary schools to continue their education. It also aimed to reduce illiteracy in society.</p>
+            <p>Following a community mobilisation workshop jointly organised by the Enugu State Ministry of Education (State Agency for Mass Education Unit), UNICEF and MEST on 9 October 1998, the centre flourished and its population rose to 225 before the closure of the first term in December. It continued alongside other UNICEF&ndash;MEST assisted NFE centres across the state until 2007, when the target group of out-of-school boys and girls began to drop drastically.</p>
+            <p>As originally planned, learners were to mainstream into the formal education system after three years of junior secondary education. Unfortunately, over 80% found it very difficult to enter formal public and other private schools, especially because of financial incapacity. The evening NFE programme was also inadequate in time, content and facilities for learners who wished to continue to senior secondary school. As a result, many still dropped out after their Junior Secondary School Certificate Examination, while learners and prospective entrants clamoured for a formal morning school that would allow them to proceed directly to senior secondary education and certification without interruption.</p>
+            <p>There was also strong pressure from parents, community leaders and patrons of education for a formal morning school to complement the only girls&rsquo; secondary school in the community and meet the growing demand for secondary education.</p>
+            <p>In response, the centre coordinator began in 2004 to nurture the idea of upgrading the centre to a formal morning school. After due consultations, the community provided an expanse of land for the school project. Unfortunately, the project suffered a serious setback when that land was revoked so that government could acquire sufficient land for a modern market in the community. The coordinator treated the setback as a challenge and, in 2008, acquired an even larger area of land for the project.</p>
+            <p>After obtaining the formal application form, the Enugu State Ministry of Education carried out a site inspection in 2009 for the establishment of the school. Having acquired adequate educational materials for effective teaching and learning over the years, development of the site commenced in 2012 in line with the school&rsquo;s six-year development plan. A formal application for approval inspection for the upper basic education programme was submitted to the State Ministry of Education on 24 July 2014.</p>
+
+            <h3>History of El-Shaddai Nursery and Primary School</h3>
+            <p>The vision to establish El-Shaddai Nursery and Primary School was conceived by the director&rsquo;s wife, Mrs. Benedette Ijeoma Nnamani, in 2018. During the grand finale of the Academy&rsquo;s annual cultural week that year, she was impressed by the brilliant performance and talents of the students and began thinking about how best to sustain and improve the school&rsquo;s standard. She believed that a standard primary school would serve as a feeder school to the Academy.</p>
+            <p>At home over dinner, she asked why a standard primary school had not been considered as a feeder school to El-Shaddai Academy. In her view, pupils raised and nurtured in such a school, with high standards of discipline and knowledge, would add more value to the Academy than depending solely on candidates from various, often substandard, public and private primary schools.</p>
+            <p>The idea and counsel were accepted, and planning began immediately for the school that would become El-Shaddai Nursery and Primary School, Likke Iheaka. Over 4.13 hectares of land close to the Academy were acquired and consolidated to accommodate the school buildings and playground.</p>
+            <p>To the glory of God, between 2019 and 2022 the proprietor put the necessary infrastructure in place, advertised for and recruited the required staff and children, and requested the Ministry&rsquo;s approval of the school. After the Nursery and Primary School was established, El-Shaddai Academy and El-Shaddai Nursery and Primary School were incorporated together as <strong>El-Shaddai Schools, Likke Iheaka</strong> on 30 October 2020.</p>
+          </details>
+
+          <div class="history-grid" aria-label="School calendar and leadership">
+            <article class="history-card">
+              <span class="year">School calendar</span>
+              <h3>Activities each term</h3>
+              <ul>
+                <li><strong>First term:</strong> monthly check tests, Open Day/PTA meeting, end-of-year/Christmas programme and cultural week.</li>
+                <li><strong>Second term:</strong> monthly check tests, Open Day/PTA meeting and end-of-term variety programme.</li>
+                <li><strong>Third term:</strong> monthly check tests, Open Day/PTA meeting, prize-giving and graduation ceremony.</li>
+              </ul>
+            </article>
+            <article class="history-card">
+              <span class="year">Leadership</span>
+              <h3>How the schools are led</h3>
+              <ul class="org-list">
+                <li><strong>Ministry of Education</strong></li>
+                <li><strong>Director/Proprietor</strong></li>
+                <li><strong>Principal</strong> &mdash; El-Shaddai Academy</li>
+                <li><strong>Head Teacher</strong> &mdash; Nursery and Primary School</li>
+              </ul>
+            </article>
+            <article class="history-card">
+              <span class="year">School team</span>
+              <h3>Offices and student leaders</h3>
+              <p>Admission Officer; Vice Principal (Academics); Vice Principal (Administration); Bursar; Assistant Head Teacher; class teachers; form teachers; guidance counsellors; supervisors; Head Boy/Girl; and Senior Prefect.</p>
+            </article>
+          </div>
+        </div>
+      </section>
 
       <!-- Vision, Mission, Motto and Core Values -->
       <section id="vision-mission">
@@ -657,6 +754,7 @@
           </div>
           <nav aria-label="Footer">
             <a href="#about">About</a>
+            <a href="#history">History</a>
             <a href="#classes">Classes</a>
             <a href="#news">News</a>
             <a href="#gallery">Gallery</a>
