@@ -266,24 +266,25 @@
 
 
       /* Advert, fees, forms, results */
-      /* Moving advert: slides up/down like PowerPoint */
+      /* Moving advert: crossfades like the hero picture slideshow */
       .advert-banner{background:var(--gold);color:#221a05;padding:0;overflow:hidden}
       .advert-banner .wrap{display:flex;align-items:center;gap:12px}
       .advert-tag{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#221a05;color:#f7ecd2;padding:4px 10px;border-radius:999px;flex:none}
-      .advert-viewport{flex:1;min-width:0;height:56px;overflow:hidden}
-      .advert-track{transition:transform .65s ease}
-      .advert-slide{height:56px;display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;align-content:center}
+      .advert-viewport{flex:1;min-width:0;height:56px;overflow:hidden;position:relative}
+      .advert-track{position:relative;height:100%}
+      .advert-slide{position:absolute;inset:0;height:56px;display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;align-content:center;opacity:0;transform:scale(1.02);transition:opacity .9s ease,transform 4.2s ease;pointer-events:none}
+      .advert-slide.active{opacity:1;transform:scale(1);pointer-events:auto}
       .advert-slide strong{font-family:"Source Serif 4",Georgia,serif;font-size:20px;line-height:1.2}
       .advert-slide span{font-size:15px}
       .advert-slide a{color:#221a05;font-weight:800}
       .advert-controls{display:flex;align-items:center;gap:6px;flex:none}
       .advert-btn{width:36px;height:36px;border-radius:50%;border:2px solid #221a05;background:transparent;color:#221a05;font-size:16px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
       .advert-btn:hover{background:#221a05;color:#f7ecd2}
-      .advert-dots{display:flex;flex-direction:column;gap:5px}
+      .advert-dots{display:flex;flex-direction:row;gap:5px}
       .advert-dot{width:9px;height:9px;border-radius:50%;border:2px solid #221a05;background:transparent;padding:0;cursor:pointer}
       .advert-dot.active{background:#221a05}
       @media(max-width:640px){.advert-viewport,.advert-slide{height:76px}.advert-slide strong{font-size:17px}.advert-tag{display:none}}
-      @media(prefers-reduced-motion:reduce){.advert-track{transition:none}}
+      @media(prefers-reduced-motion:reduce){.advert-slide{transition:none;transform:none}}
       .fee-grid,.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
       @media(max-width:820px){.fee-grid,.form-grid{grid-template-columns:1fr}}
       .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
@@ -381,7 +382,7 @@
         <span class="advert-tag">Advert</span>
         <div class="advert-viewport" id="advertViewport">
           <div class="advert-track" id="advertTrack">
-          <div class="advert-slide"><strong>Admissions are open for the new session</strong><span>Nursery, Primary 1 to 6, JSS 1 to 3 and SS 1 to 3.</span><a href="#admissions">Apply for admission</a></div>
+          <div class="advert-slide active"><strong>Admissions are open for the new session</strong><span>Nursery, Primary 1 to 6, JSS 1 to 3 and SS 1 to 3.</span><a href="#admissions">Apply for admission</a></div>
           <div class="advert-slide"><strong>Open Day — come and see the school</strong><span>Thursday 10am, fifth week after resumption.</span><a href="open-day.html">Plan your visit</a></div>
           <div class="advert-slide"><strong>Prospectus and registration fees</strong><span>See fees, uniforms, documents and recommended books.</span><a href="prospectus.html">Open the prospectus</a></div>
           <div class="advert-slide"><strong>Knowledge, Skill and Discipline</strong><span>Building sound minds, godly character and future leaders.</span><a href="#vision-mission">Our vision and mission</a></div>
@@ -389,9 +390,9 @@
           </div>
         </div>
         <div class="advert-controls">
-          <button type="button" class="advert-btn" id="advertPrev" aria-label="Previous advert">&#8593;</button>
+          <button type="button" class="advert-btn" id="advertPrev" aria-label="Previous advert">&#8249;</button>
           <button type="button" class="advert-btn" id="advertPause" aria-label="Pause adverts">&#10073;&#10073;</button>
-          <button type="button" class="advert-btn" id="advertNext" aria-label="Next advert">&#8595;</button>
+          <button type="button" class="advert-btn" id="advertNext" aria-label="Next advert">&#8250;</button>
           <div class="advert-dots" aria-label="Choose advert">
           <button type="button" class="advert-dot active" data-advert-dot="0" aria-label="Advert 1"></button>
           <button type="button" class="advert-dot" data-advert-dot="1" aria-label="Advert 2"></button>
@@ -863,7 +864,7 @@
         dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
       })();
     </script>
-  <style>#askBtn{position:fixed;right:16px;bottom:16px;z-index:9999;background:#0a7a42;color:#fff;border:0;border-radius:999px;padding:14px 20px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.25);cursor:pointer}#askPanel{color:#111;position:fixed;right:16px;bottom:76px;z-index:9999;width:min(380px,92vw);background:#fff;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.3);overflow:hidden;display:none;font-family:Arial,sans-serif}#askPanel header{background:#0a7a42;color:#fff;padding:14px;font-weight:700}#askLog{height:300px;overflow:auto;padding:12px;font-size:14px;line-height:1.45}.askMsg{color:#111;margin:8px 0;padding:9px 11px;border-radius:12px;background:#eef6f1;white-space:pre-line}.askMsg a{color:#075c31;font-weight:700}.askMe{background:#e8efff;text-align:right}.askChip{color:#111;margin:4px;padding:7px 10px;border:1px solid #0a7a42;border-radius:999px;background:#fff;cursor:pointer}#askRow{display:flex;gap:6px;padding:10px;border-top:1px solid #ddd}#askInput{color:#111;background:#fff;flex:1;min-width:0;padding:10px;border:1px solid #ccc;border-radius:10px}#askSend{background:#0a7a42;color:#fff;border:0;border-radius:10px;padding:10px 14px}</style>
+  <style>#askBtn{position:fixed;right:16px;bottom:84px;z-index:9999;background:#0a7a42;color:#fff;border:0;border-radius:999px;padding:14px 20px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.25);cursor:pointer}#askPanel{color:#111;position:fixed;right:16px;bottom:144px;z-index:9999;width:min(380px,92vw);background:#fff;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.3);overflow:hidden;display:none;font-family:Arial,sans-serif}#askPanel header{background:#0a7a42;color:#fff;padding:14px;font-weight:700}#askLog{height:300px;overflow:auto;padding:12px;font-size:14px;line-height:1.45}.askMsg{color:#111;margin:8px 0;padding:9px 11px;border-radius:12px;background:#eef6f1;white-space:pre-line}.askMsg a{color:#075c31;font-weight:700}.askMe{background:#e8efff;text-align:right}.askChip{color:#111;margin:4px;padding:7px 10px;border:1px solid #0a7a42;border-radius:999px;background:#fff;cursor:pointer}#askRow{display:flex;gap:6px;padding:10px;border-top:1px solid #ddd}#askInput{color:#111;background:#fff;flex:1;min-width:0;padding:10px;border:1px solid #ccc;border-radius:10px}#askSend{background:#0a7a42;color:#fff;border:0;border-radius:10px;padding:10px 14px}</style>
 <button id="askBtn" onclick="askToggle()">Ask us</button>
 <div id="askPanel"><header>Elshaddai Schools Assistant</header><div id="askLog"><div class="askMsg">Hello! Ask me about the prospectus, history, vision and mission, school calendar, open day, admissions, classes, fees, books or results.</div></div><div style="padding:6px"><button class="askChip" onclick="askQ('Show me the prospectus')">Prospectus</button><button class="askChip" onclick="askQ('What classes do you have?')">Classes</button><button class="askChip" onclick="askQ('How much is school fees?')">School fees</button><button class="askChip" onclick="askQ('How do I apply for admission?')">Admission</button><button class="askChip" onclick="askQ('Tell me the school history')">History</button><button class="askChip" onclick="askQ('What is your vision and mission?')">Vision & Mission</button><button class="askChip" onclick="askQ('Show me the school calendar')">School Calendar</button><button class="askChip" onclick="askQ('When is open day?')">Open Day</button><button class="askChip" onclick="askQ('How do I check result?')">Result</button></div><div id="askRow"><input id="askInput" placeholder="Type your question" onkeydown="if(event.key==='Enter')askSend()"><button id="askSend" onclick="askSend()">Send</button></div></div>
 <script>
@@ -934,7 +935,7 @@ function askSend(){var i=document.getElementById('askInput');if(!i.value.trim())
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function show(n){
     idx=(n+slides.length)%slides.length;
-    track.style.transform='translateY(-'+(idx*viewport.clientHeight)+'px)';
+    for(var i=0;i<slides.length;i++){slides[i].classList.toggle('active',i===idx);slides[i].setAttribute('aria-hidden',i===idx?'false':'true')}
     for(var i=0;i<dots.length;i++)dots[i].classList.toggle('active',i===idx);
   }
   function restart(){clearInterval(timer);if(!reduced&&!paused)timer=setInterval(function(){show(idx+1)},4200)}
@@ -950,11 +951,11 @@ function askSend(){var i=document.getElementById('askInput');if(!i.value.trim())
   for(var i=0;i<dots.length;i++)(function(n){dots[n].addEventListener('click',function(){show(n);restart()})})(i);
   ['mouseenter','focusin','touchstart'].forEach(function(e){banner.addEventListener(e,function(){clearInterval(timer)},{passive:true})});
   ['mouseleave','focusout','touchend'].forEach(function(e){banner.addEventListener(e,restart,{passive:true})});
-  var startY=null;
-  banner.addEventListener('touchstart',function(e){startY=e.touches[0].clientY},{passive:true});
+  var startX=null;
+  banner.addEventListener('touchstart',function(e){startX=e.touches[0].clientX},{passive:true});
   banner.addEventListener('touchend',function(e){
-    if(startY===null)return;var dy=e.changedTouches[0].clientY-startY;
-    if(Math.abs(dy)>30)show(dy<0?idx+1:idx-1);startY=null;restart();
+    if(startX===null)return;var dx=e.changedTouches[0].clientX-startX;
+    if(Math.abs(dx)>40)show(dx<0?idx+1:idx-1);startX=null;restart();
   },{passive:true});
   window.addEventListener('resize',function(){show(idx)});
   show(0);restart();
