@@ -154,11 +154,11 @@
       .hero-grid{position:relative;z-index:1}
       .hero-carousel{position:relative}
       .hero-photo{position:relative;background:#0f2413}
-      .hero-photo img{transition:opacity .9s ease,transform 6s ease;opacity:1}
+      .hero-photo img{transition:opacity .9s ease,transform 4s linear;opacity:1;transform:scale(1) translateX(1.5%)}
       .hero-photo img.hero-fading{opacity:0}
-      .hero-photo img.hero-zoom{transform:scale(1.06)}
+      .hero-photo img.hero-zoom{transform:scale(1.08) translateX(-1.5%)}
       .hero-photo img.full-photo{object-fit:contain;background:#0f2413;aspect-ratio:3/4}
-      .hero-photo img.full-photo.hero-zoom{transform:none}
+      .hero-photo img.full-photo{transform:scale(1) translateX(1%)}.hero-photo img.full-photo.hero-zoom{transform:scale(1.04) translateX(-1%)}
       .hero-controls{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
       .hero-arrow{width:44px;height:44px;border-radius:999px;border:1px solid #9db894;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer}
       .hero-arrow:hover{background:rgba(255,255,255,.24)}
@@ -266,14 +266,14 @@
 
 
       /* Advert, fees, forms, results */
-      /* Moving advert: crossfades like the hero picture slideshow */
+      /* Moving advert: Ken Burns slow side pan, gentle zoom, crossfade like the hero pictures */
       .advert-banner{background:var(--gold);color:#221a05;padding:0;overflow:hidden}
       .advert-banner .wrap{display:flex;align-items:center;gap:12px}
       .advert-tag{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#221a05;color:#f7ecd2;padding:4px 10px;border-radius:999px;flex:none}
       .advert-viewport{flex:1;min-width:0;height:56px;overflow:hidden;position:relative}
       .advert-track{position:relative;height:100%}
-      .advert-slide{position:absolute;inset:0;height:56px;display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;align-content:center;opacity:0;transform:scale(1.02);transition:opacity .9s ease,transform 4.2s ease;pointer-events:none}
-      .advert-slide.active{opacity:1;transform:scale(1);pointer-events:auto}
+      .advert-slide{position:absolute;inset:0;height:56px;display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;align-content:center;opacity:0;transform:translateX(18px) scale(1);transition:opacity .9s ease,transform 4s linear;pointer-events:none}
+      .advert-slide.active{opacity:1;transform:translateX(-6px) scale(1.015);pointer-events:auto}
       .advert-slide strong{font-family:"Source Serif 4",Georgia,serif;font-size:20px;line-height:1.2}
       .advert-slide span{font-size:15px}
       .advert-slide a{color:#221a05;font-weight:800}
@@ -914,7 +914,7 @@ function askSend(){var i=document.getElementById('askInput');if(!i.value.trim())
       [].forEach.call(dots.children,function(d,i){d.classList.toggle('active',i===idx)});
     },reduced?0:350)}
   function next(){show(idx+1)} function prev(){show(idx-1)}
-  function restart(){clearInterval(timer);if(!reduced&&!paused)timer=setInterval(next,4500)}
+  function restart(){clearInterval(timer);if(!reduced&&!paused)timer=setInterval(next,4000)}
   document.getElementById('heroNext').addEventListener('click',function(){next();restart()});
   document.getElementById('heroPrev').addEventListener('click',function(){prev();restart()});
   var fig=box.closest('figure');
@@ -938,7 +938,7 @@ function askSend(){var i=document.getElementById('askInput');if(!i.value.trim())
     for(var i=0;i<slides.length;i++){slides[i].classList.toggle('active',i===idx);slides[i].setAttribute('aria-hidden',i===idx?'false':'true')}
     for(var i=0;i<dots.length;i++)dots[i].classList.toggle('active',i===idx);
   }
-  function restart(){clearInterval(timer);if(!reduced&&!paused)timer=setInterval(function(){show(idx+1)},4200)}
+  function restart(){clearInterval(timer);if(!reduced&&!paused)timer=setInterval(function(){show(idx+1)},4000)}
   document.getElementById('advertNext').addEventListener('click',function(){show(idx+1);restart()});
   document.getElementById('advertPrev').addEventListener('click',function(){show(idx-1);restart()});
   var pauseBtn=document.getElementById('advertPause');
