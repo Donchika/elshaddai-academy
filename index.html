@@ -315,16 +315,13 @@
       .org-list strong { color: var(--ink); }
 
 
-      /* Organogram */
-      .organogram{margin:32px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 8px 28px rgba(23,61,34,.06)}
-      .organogram h3{font-size:24px;text-align:center;margin-bottom:18px}
-      .org-box{background:var(--bg-soft);border:2px solid var(--green,#0a7a42);border-radius:12px;padding:12px 16px;text-align:center;font-weight:700;color:var(--ink);max-width:420px;margin:0 auto}
-      .org-line{width:2px;height:24px;background:var(--green,#0a7a42);margin:0 auto}
-      .org-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:0}
-      .org-col{display:grid;gap:10px;align-content:start}
-      .org-col .org-box{width:100%;box-sizing:border-box}
-      .org-col .org-role{font-weight:400}
-      @media(max-width:640px){.org-cols{grid-template-columns:1fr 1fr;gap:10px}.organogram{padding:16px 10px}.org-box{padding:10px 6px;font-size:14px}}
+      /* Organogram — exact chart from History of El-Shaddai Schools */
+      .organogram{margin:32px 0;background:#fffdf6;border:1px solid #d8cfae;border-radius:var(--radius);padding:22px;box-shadow:0 10px 30px rgba(23,61,34,.08)}
+      .org-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border-radius:12px}
+      .org-scroll:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+      .org-chart{display:block;width:100%;min-width:860px;height:auto}
+      .org-note{display:none;text-align:center;color:var(--ink-soft);font-size:14px;margin:10px 0 0}
+      @media(max-width:900px){.organogram{padding:14px 10px}.org-note{display:block}}
 
       /* Footer */
       footer { background: var(--green-deep); color: #cfe0c8; padding: 44px 0 36px; }
@@ -563,31 +560,87 @@
             </article>
           </div>
 
-          <div class="organogram" aria-label="Organogram of El-Shaddai Schools">
-            <h3>Organogram of El-Shaddai Schools</h3>
-            <div class="org-box">Ministry of Education</div>
-            <div class="org-line"></div>
-            <div class="org-box">Director/Proprietor</div>
-            <div class="org-line"></div>
-            <div class="org-cols">
-              <div class="org-col">
-                <div class="org-box">Principal<br><span class="org-role">El-Shaddai Academy</span></div>
-                <div class="org-box org-role">Vice Principal Academics</div>
-                <div class="org-box org-role">Vice Principal Administration</div>
-                <div class="org-box org-role">Admission Officer</div>
-                <div class="org-box org-role">Bursar</div>
-                <div class="org-box org-role">Guidance Counselors</div>
-                <div class="org-box org-role">Form Teachers</div>
-                <div class="org-box org-role">Supervisors</div>
-                <div class="org-box org-role">Head Boy/Girl</div>
-                <div class="org-box org-role">Senior Prefect</div>
-              </div>
-              <div class="org-col">
-                <div class="org-box">Head Teacher<br><span class="org-role">Nursery/Primary School</span></div>
-                <div class="org-box org-role">Assistant Head Teacher</div>
-                <div class="org-box org-role">Class Teachers</div>
-              </div>
+          <div class="organogram" aria-label="Organigram of El-Shaddai Schools">
+            <div class="org-scroll" tabindex="0" aria-label="School organigram chart — scroll sideways on small screens">
+            <svg class="org-chart" viewBox="0 0 1200 800" role="img" aria-labelledby="orgTitle orgDesc" xmlns="http://www.w3.org/2000/svg">
+              <title id="orgTitle">Organigram of El-Shaddai Schools</title>
+              <desc id="orgDesc">Ministry of Education to Director/Proprietor, then Principal of El-Shaddai Academy and Head Teacher of Nursery/Primary School, with their offices below.</desc>
+              <defs>
+                <marker id="orgArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14532d"/></marker>
+                <filter id="orgShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#123d22" flood-opacity="0.16"/></filter>
+              </defs>
+              <!-- connectors -->
+              <g fill="none" stroke="#14532d" stroke-width="2.4">
+                <path d="M600 78 V118" marker-end="url(#orgArrow)"/>
+                <path d="M600 172 V218" marker-end="url(#orgArrow)"/>
+                <path d="M360 244 H230 V318" marker-end="url(#orgArrow)"/>
+                <path d="M840 244 H950 V318" marker-end="url(#orgArrow)"/>
+                <path d="M140 407 V448" marker-end="url(#orgArrow)"/>
+                <path d="M320 407 V448" marker-end="url(#orgArrow)"/>
+                <path d="M530 407 V448" marker-end="url(#orgArrow)"/>
+                <path d="M675 366 H748 V448" marker-end="url(#orgArrow)"/>
+                <path d="M55 348 H28 V626 H98" marker-end="url(#orgArrow)"/>
+                <path d="M320 547 L385 578" marker-end="url(#orgArrow)"/>
+                <path d="M500 547 L475 578" marker-end="url(#orgArrow)"/>
+                <path d="M565 547 V578" marker-end="url(#orgArrow)"/>
+                <path d="M303 626 H348" marker-end="url(#orgArrow)"/>
+                <path d="M600 620 L552 640" marker-end="url(#orgArrow)"/>
+                <path d="M205 667 V698" marker-end="url(#orgArrow)"/>
+                <path d="M450 657 V698" marker-end="url(#orgArrow)"/>
+                <path d="M980 407 V448" marker-end="url(#orgArrow)"/>
+                <path d="M980 547 V578" marker-end="url(#orgArrow)"/>
+                <path d="M980 657 V688" marker-end="url(#orgArrow)"/>
+              </g>
+              <!-- boxes -->
+              <g font-family="Georgia,'Times New Roman',serif" text-anchor="middle" filter="url(#orgShadow)">
+                <rect x="90" y="18" width="1020" height="60" rx="10" fill="#14532d" stroke="#c9a227" stroke-width="3"/>
+                <text x="600" y="57" font-size="34" font-weight="700" fill="#ffffff" letter-spacing="1">ORGANIGRAM OF EL-SHADDAI SCHOOLS</text>
+
+                <rect x="390" y="122" width="420" height="50" rx="9" fill="#f7ead0" stroke="#14532d" stroke-width="2.5"/>
+                <text x="600" y="155" font-size="25" font-weight="700" fill="#123d22">MINISTRY OF EDUCATION</text>
+
+                <rect x="360" y="222" width="480" height="50" rx="9" fill="#1d6b3c" stroke="#c9a227" stroke-width="2.5"/>
+                <text x="600" y="255" font-size="26" font-weight="700" fill="#ffffff">DIRECTOR/PROPRIETOR</text>
+
+                <rect x="55" y="325" width="620" height="82" rx="11" fill="#eaf3e6" stroke="#14532d" stroke-width="3"/>
+                <text x="365" y="360" font-size="29" font-weight="700" fill="#123d22">PRINCIPAL</text>
+                <text x="365" y="392" font-size="24" font-weight="700" fill="#315c3a">El-Shaddai Academy</text>
+
+                <rect x="735" y="325" width="425" height="82" rx="11" fill="#eaf3e6" stroke="#14532d" stroke-width="3"/>
+                <text x="947" y="360" font-size="29" font-weight="700" fill="#123d22">HEAD TEACHER</text>
+                <text x="947" y="392" font-size="23" font-weight="700" fill="#315c3a">Nursery/primary School</text>
+
+                <g fill="#ffffff" stroke="#14532d" stroke-width="2.4">
+                  <rect x="65" y="455" width="150" height="58" rx="9"/>
+                  <rect x="225" y="455" width="190" height="92" rx="9"/>
+                  <rect x="435" y="455" width="190" height="92" rx="9"/>
+                  <rect x="645" y="455" width="205" height="92" rx="9"/>
+                  <rect x="870" y="455" width="220" height="92" rx="9"/>
+                  <rect x="105" y="585" width="198" height="82" rx="9"/>
+                  <rect x="355" y="585" width="190" height="72" rx="9"/>
+                  <rect x="565" y="585" width="235" height="52" rx="9"/>
+                  <rect x="870" y="585" width="220" height="72" rx="9"/>
+                  <rect x="870" y="695" width="220" height="72" rx="9"/>
+                </g>
+                <g font-size="22" font-weight="700" fill="#123d22">
+                  <text x="140" y="491">BURSAR</text>
+                  <text x="320" y="487">VICE</text><text x="320" y="514">PRINCIPAL</text><text x="320" y="540" font-size="20">Administration</text>
+                  <text x="530" y="487">VICE</text><text x="530" y="514">PRINCIPAL</text><text x="530" y="540" font-size="20">Academics</text>
+                  <text x="747" y="497">ADMISSION</text><text x="747" y="527">OFFICER</text>
+                  <text x="980" y="487">ASSISTANT</text><text x="980" y="514">HEAD</text><text x="980" y="540">TEACHER</text>
+                  <text x="204" y="620">GUIDANCE</text><text x="204" y="648">COUNSELORS</text>
+                  <text x="450" y="616">FORM</text><text x="450" y="644">TEACHERS</text>
+                  <text x="682" y="619">SUPERVISORS</text>
+                  <text x="980" y="616">CLASS</text><text x="980" y="644">TEACHERS</text>
+                  <text x="980" y="726">HEAD</text><text x="980" y="754">BOY/GIRL</text>
+                </g>
+
+                <rect x="130" y="705" width="620" height="50" rx="9" fill="#f7ead0" stroke="#14532d" stroke-width="2.6"/>
+                <text x="440" y="738" font-size="26" font-weight="700" fill="#123d22">SENIOR PREFECT</text>
+              </g>
+            </svg>
             </div>
+            <p class="org-note">Scroll sideways on a small phone to see the full chart.</p>
           </div>
         </div>
       </section>
@@ -916,7 +969,7 @@ if(q.includes('vision')||q.includes('mission')||q.includes('core value')||q.incl
 if(q.includes('calendar')||q.includes('term')||q.includes('activities')||q.includes('cultural week')||q.includes('graduation')||q.includes('prize'))return 'School calendar activities:\n\nFirst term: monthly check tests, Open Day/PTA meeting, end-of-year/Christmas programme and cultural week.\n\nSecond term: monthly check tests, Open Day/PTA meeting and end-of-term variety programme.\n\nThird term: monthly check tests, Open Day/PTA meeting, prize-giving and graduation ceremony.\n\nFor exact dates for the current term, call 08068686217.\n\nMore: <a href="index.html#history">School calendar</a>.';
 if(q.includes('open day')||q.includes('openday')||q.includes('visit'))return 'Open Day is on Thursday at 10am in the fifth week after school resumes. Parents and families can come and see the school, meet us and ask questions. Call 08068686217 to confirm the exact date for this term.\n\nMore: <a href="open-day.html">Open Day page</a>.';
 if(q.includes('prospectus'))return 'Yes, the current-session prospectus is on this website: <a href="prospectus.html">Open the full prospectus</a>.\n\nNursery/Primary registration items: ₦21,450 before textbooks.\nFresh JSS grand total stated: ₦49,500.\nFresh SS registration fees: ₦26,000.\nOld JSS 2–SS 3 registration fees: ₦19,000.\n\n'+confirmPay;
-if(q.includes('organogram')||q.includes('organigram')||q.includes('leadership')||q.includes('who leads'))return 'Organogram of El-Shaddai Schools: Ministry of Education, then Director/Proprietor, then Principal (El-Shaddai Academy) and Head Teacher (Nursery/Primary School). Academy team: Vice Principal Academics, Vice Principal Administration, Admission Officer, Bursar, Guidance Counselors, Form Teachers, Supervisors, Head Boy/Girl and Senior Prefect. Nursery/Primary team: Assistant Head Teacher and Class Teachers.';
+if(q.includes('organogram')||q.includes('organigram')||q.includes('leadership')||q.includes('who leads'))return 'Organogram of El-Shaddai Schools: Ministry of Education, then Director/Proprietor, then Principal (El-Shaddai Academy) and Head Teacher (Nursery/Primary School). Under the Principal (Academy): Bursar, Vice Principal Administration, Vice Principal Academics, Admission Officer, Guidance Counselors, Form Teachers, Supervisors and Senior Prefect. Under the Head Teacher (Nursery/Primary): Assistant Head Teacher, Class Teachers and Head Boy/Girl.';
 if(q.includes('nursery'))return 'Nursery prospectus:\nRegistration items stated total: ₦21,450. This includes school fee ₦6,000, lesson fee ₦1,000, PTA ₦500, regular uniform ₦6,000, index file ₦200, sports wear ₦6,500, stockings ₦500 and badge ₦300.\nTextbooks: ₦6,000.\nSanitary: 2 Sanitol toilet soaps, 2 extra-large toilet tissues and 1 Dettol/Izal.\n\n'+confirmPay;
 if(q.includes('primary'))return 'Primary prospectus:\nRegistration items stated total: ₦21,450.\nTextbooks: ₦9,000, including Macmillan English Studies and Macmillan Primary Mathematics.\nSanitary: 1 bundle of broom, 1 mop and 1 extra-large toilet tissue.\n\n'+confirmPay;
 if((q.includes('jss')||q.includes('junior'))&&(q.includes('book')||q.includes('textbook')||q.includes('exercise')))return 'Recommended JSS books include Simplified Mathematics by Onoduaku, New Concept English Book 1, Consolidated Integrated Science, Fundamentals of Civic Education, New Computer Studies, Cultural and Creative Arts, Home Economics, CRS, Agricultural Science, Physical and Health Education, Basic Technology and Business Studies.\nExercise books: 14 Higher Education notebooks and 14 forty-leaf exercise books.\n\nFull list: <a href="prospectus.html#jss-books">JSS recommended books</a>.';
